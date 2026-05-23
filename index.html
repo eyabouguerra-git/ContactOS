@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Contact Manager</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">ContactOS</span>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-view="all" onclick="filterView('all', this)">
+        <span class="nav-icon">⬡</span> Tous
+      </button>
+      <button class="nav-btn" data-view="favorites" onclick="filterView('favorites', this)">
+        <span class="nav-icon">★</span> Favoris
+      </button>
+      <button class="nav-btn" data-view="recent" onclick="filterView('recent', this)">
+        <span class="nav-icon">◷</span> Récents
+      </button>
+    </nav>
+
+    <div class="stats-box">
+      <div class="stat-item">
+        <span class="stat-num" id="totalCount">0</span>
+        <span class="stat-label">Contacts</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" id="favCount">0</span>
+        <span class="stat-label">Favoris</span>
+      </div>
+    </div>
+
+    <button class="btn-import" onclick="importRandomContacts()">
+      <span>⟳</span> Importer via AJAX
+    </button>
+
+    <div class="storage-indicator">
+      <span class="storage-dot"></span>
+      <span id="storageStatus">localStorage actif</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="top-bar">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Rechercher un contact..." oninput="searchContacts()"/>
+      </div>
+      <button class="btn-add" onclick="openModal()">+ Nouveau contact</button>
+    </header>
+
+    <div class="view-title">
+      <h1 id="viewTitle">Tous les contacts</h1>
+      <p id="viewSubtitle">Gérez vos contacts intelligemment</p>
+    </div>
+
+    <div class="contact-grid" id="contactGrid"></div>
+
+    <div class="empty-state" id="emptyState" style="display:none">
+      <div class="empty-icon">◈</div>
+      <p>Aucun contact trouvé</p>
+      <small>Ajoutez un contact ou importez via AJAX</small>
+    </div>
+  </main>
+
+  <!-- MODAL AJOUT/EDIT -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h2 class="modal-title" id="modalTitle">Nouveau contact</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom *</label>
+          <input type="text" id="inputFirst" placeholder="ex: Ahmed"/>
+        </div>
+        <div class="form-group">
+          <label>Nom *</label>
+          <input type="text" id="inputLast" placeholder="ex: Ben Ali"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email *</label>
+        <input type="email" id="inputEmail" placeholder="ex: ahmed@email.com"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="text" id="inputPhone" placeholder="+216 XX XXX XXX"/>
+        </div>
+        <div class="form-group">
+          <label>Catégorie</label>
+          <select id="inputCategory">
+            <option value="Professionnel">Professionnel</option>
+            <option value="Personnel">Personnel</option>
+            <option value="Famille">Famille</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Note</label>
+        <textarea id="inputNote" placeholder="Ajoutez une note..." rows="2"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+        <button class="btn-save" onclick="saveContact()" id="saveBtn">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
